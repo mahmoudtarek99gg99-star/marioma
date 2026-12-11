@@ -51,8 +51,7 @@
       border: 1px solid rgba(255,255,255,.9);
       border-radius: 32px;
 
-      box-shadow:
-        0 25px 80px rgba(190,55,115,.12);
+      box-shadow: 0 25px 80px rgba(190,55,115,.12);
 
       text-align: center;
 
@@ -109,8 +108,7 @@
       object-fit: contain;
       object-position: center;
 
-      filter:
-        drop-shadow(0 15px 20px rgba(155,65,105,.13));
+      filter: drop-shadow(0 15px 20px rgba(155,65,105,.13));
 
       animation: photoEnter 1s ease both;
     }
@@ -275,14 +273,14 @@
     </div>
 
     <h1>
-      اموت انا انتي بقي
+      اموت أنا ابعتي بقى
     </h1>
 
     <!-- صورة الكتكوت الأصلية -->
     <div class="photo-area">
       <img
         src="image2.png"
-        alt="هدية الورد"
+        alt="الكتكوت والورد"
       >
     </div>
 
@@ -338,8 +336,7 @@
 
     setInterval(createHeart, 650);
 
-
-    // الموسيقى الحقيقية
+    // الموسيقى
 
     const music =
       document.getElementById("backgroundMusic");
@@ -359,10 +356,8 @@
       }
     }
 
-    // محاولة التشغيل عند فتح الصفحة
     startMusic();
 
-    // التشغيل عند أول لمسة لو المتصفح منع التشغيل التلقائي
     document.addEventListener(
       "pointerdown",
       startMusic
