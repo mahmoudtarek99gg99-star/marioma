@@ -6,7 +6,6 @@
 :root {
   --pink: #e84d91;
   --deep-pink: #bd286d;
-  --soft-pink: #fff0f6;
   --text: #63364c;
 }
 
@@ -36,43 +35,40 @@ body {
   overflow-x: hidden;
 }
 
+/* كارت الصفحة */
 .card {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 
   width: min(100%, 540px);
-
   padding: clamp(25px, 5vw, 45px);
 
   border: 1px solid rgba(255,255,255,.9);
   border-radius: 32px;
 
-  background: rgba(255,255,255,.91);
+  background: rgba(255,255,255,.94);
 
-  box-shadow:
-    0 25px 80px rgba(190, 55, 115, .12);
+  box-shadow: 0 25px 80px rgba(190,55,115,.12);
 
   text-align: center;
 
   animation: cardEnter .8s ease both;
 }
 
+/* العنوان الصغير */
 .tiny-label {
   direction: ltr;
-
   font-family: Arial, sans-serif;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 3px;
-
   color: #df72a1;
-
   margin-bottom: 17px;
 }
 
+/* العنوان الرئيسي */
 h1 {
   margin: 0 auto 12px;
-
   max-width: 440px;
 
   font-size: clamp(25px, 5vw, 36px);
@@ -82,54 +78,55 @@ h1 {
   color: var(--deep-pink);
 }
 
+/* موافقة؟ */
 h2 {
-  margin: 8px 0 22px;
-
+  margin: 8px 0 15px;
   font-size: 25px;
   font-weight: 800;
-
   color: #743b59;
 }
 
+/* القطة في المنتصف */
 .photo-frame {
   width: 100%;
-
-  min-height: 220px;
-
-  margin: 8px auto 20px;
+  min-height: 280px;
+  margin: 5px auto 15px;
 
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
 }
 
 .photo-frame img {
   display: block;
 
-  width: min(100%, 350px);
+  width: 100%;
+  max-width: 330px;
   height: 300px;
 
-  object-fit: contain;
-  object-position: center;
+  margin: 0 auto;
 
-  filter: drop-shadow(0 15px 20px rgba(155, 65, 105, .15));
+  object-fit: contain;
+  object-position: center center;
+
+  filter: drop-shadow(0 15px 20px rgba(155,65,105,.15));
 
   animation: photoEnter 1s ease both;
 }
 
+/* العبارات */
 .reaction {
   min-height: 42px;
-
   margin: 12px auto 18px;
 
   color: #bd3977;
-
   font-size: clamp(16px, 3vw, 19px);
   font-weight: 800;
 
-  transition: opacity .2s ease;
+  text-align: center;
 }
 
+/* الأزرار */
 .actions {
   width: 100%;
 
@@ -137,7 +134,7 @@ h2 {
   flex-direction: column;
   align-items: center;
 
-  gap: 35px;
+  gap: 30px;
 }
 
 .btn {
@@ -146,7 +143,6 @@ h2 {
 
   min-width: 145px;
   min-height: 58px;
-
   padding: 13px 30px;
 
   font-family: "Cairo", sans-serif;
@@ -156,16 +152,7 @@ h2 {
   cursor: pointer;
   white-space: nowrap;
 
-  box-shadow: 0 10px 25px rgba(120, 45, 80, .13);
-
-  transition:
-    background .25s ease,
-    box-shadow .25s ease,
-    filter .2s ease;
-}
-
-.btn:active {
-  filter: brightness(.95);
+  box-shadow: 0 10px 25px rgba(120,45,80,.13);
 }
 
 .no {
@@ -173,20 +160,18 @@ h2 {
   z-index: 3;
 
   color: white;
-
-  background: linear-gradient(135deg, #f47ca3, #e64b7c);
+  background: linear-gradient(135deg,#f47ca3,#e64b7c);
 }
 
 .yes-stage {
-  width: 100%;
+  position: relative;
 
-  height: 78px;
+  width: 100%;
+  height: 85px;
 
   display: flex;
   justify-content: center;
   align-items: flex-start;
-
-  position: relative;
 
   transition: height .25s ease;
 }
@@ -196,19 +181,67 @@ h2 {
   z-index: 2;
 
   color: white;
-
-  background: linear-gradient(135deg, #20bd80, #07965d);
+  background: linear-gradient(135deg,#20bd80,#07965d);
 
   transform-origin: top center;
-
-  box-shadow: 0 12px 28px rgba(15, 160, 100, .2);
-
   will-change: transform;
+
+  box-shadow: 0 12px 28px rgba(15,160,100,.2);
 }
 
+/* القلوب المتساقطة */
+.floating-hearts {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: hidden;
+  pointer-events: none;
+
+  z-index: 0;
+}
+
+.floating-heart {
+  position: absolute;
+  top: -40px;
+
+  color: #f28bb8;
+  opacity: 0;
+
+  font-family: Arial, sans-serif;
+  line-height: 1;
+
+  animation: fallingHeart linear forwards;
+
+  filter: drop-shadow(0 2px 5px rgba(232,77,145,.12));
+}
+
+@keyframes fallingHeart {
+  0% {
+    transform: translate3d(0,-30px,0) rotate(0deg);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: .55;
+  }
+
+  85% {
+    opacity: .45;
+  }
+
+  100% {
+    transform: translate3d(35px,110vh,0) rotate(300deg);
+    opacity: 0;
+  }
+}
+
+/* نهاية الصفحة */
 footer {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 
   margin-top: 22px;
 
@@ -219,12 +252,14 @@ footer {
   font-weight: 600;
 
   direction: ltr;
+  text-align: center;
 }
 
 .footer-heart {
   color: #e94d91;
 }
 
+/* الحركات */
 @keyframes cardEnter {
   from {
     opacity: 0;
@@ -249,6 +284,7 @@ footer {
   }
 }
 
+/* الموبايل */
 @media (max-width: 480px) {
   body {
     padding: 20px 12px;
@@ -260,14 +296,14 @@ footer {
   }
 
   .photo-frame {
-    min-height: 190px;
+    min-height: 230px;
   }
 
   .photo-frame img {
-    height: 240px;
+    height: 250px;
   }
 
   .actions {
-    gap: 32px;
+    gap: 30px;
   }
 }
