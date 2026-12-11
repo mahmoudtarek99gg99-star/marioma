@@ -5,78 +5,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0f6">
-  <title>رسالة لمريم ❤️</title>
+
+  <title>رسالة لمريم</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <!-- التصميم -->
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="page-one">
 
-  <div class="floating-hearts" aria-hidden="true"></div>
-
   <main class="card">
 
     <div class="tiny-label">A LITTLE QUESTION FOR YOU</div>
 
-    <h1>ارسلي ليا رقمك نتواصل على خاص ❤️</h1>
+    <h1>ارسلي ليا رقمك نتواصل على خاص</h1>
 
-    <p class="intro">عندي سؤال صغير ليكي يا مريم...</p>
+    <h2 id="question">موافقة؟</h2>
 
-    <!-- الصورة الأولى -->
     <div class="photo-frame">
-
       <img
         id="mainPhoto"
         src="image1.png"
-        alt="صورة القطة"
-        onerror="this.hidden=true;document.getElementById('photoFallback').hidden=false;"
+        alt="القطة"
       >
-
-      <div id="photoFallback" class="photo-fallback" hidden>
-        <span>📸</span>
-        <b>صورتك هتظهر هنا</b>
-      </div>
-
     </div>
 
-    <h2 id="question">موافقة؟ 🥺</h2>
-
-    <p id="reaction" class="reaction" aria-live="polite">
-      اختاري براحتك... بس فكري كويس 😌
-    </p>
+    <p id="reaction" class="reaction" aria-live="polite"></p>
 
     <div class="actions">
 
-      <button id="yesButton" class="btn yes" type="button">
-        YES ❤️
-      </button>
-
       <button id="noButton" class="btn no" type="button">
-        NO 🙈
+        NO
       </button>
 
-    </div>
-
-    <div class="music-control">
-
-      <button id="musicButton" class="music-button" type="button">
-        ♫ شغّلي الموسيقى
-      </button>
-
-      <span>Music for this moment</span>
+      <div id="yesStage" class="yes-stage">
+        <button id="yesButton" class="btn yes" type="button">
+          YES
+        </button>
+      </div>
 
     </div>
 
   </main>
 
-  <footer>Made with a little bit of love 💗</footer>
+  <footer>Made with love <span class="footer-heart">💗</span></footer>
 
-  <!-- وظائف الأزرار والحركات -->
   <script src="script.js"></script>
 
 </body>
