@@ -2,78 +2,377 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff0f6">
 
-  <title>مفاجأة لمريم ❤️</title>
+  <title>رسالة لمريم</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <!-- التصميم -->
-  <link rel="stylesheet" href="style.css">
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 25px 15px;
 
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+      font-family: "Cairo", sans-serif;
+
+      background:
+        radial-gradient(circle at 15% 15%, #ffe0ee 0, transparent 32%),
+        radial-gradient(circle at 85% 80%, #f8ddec 0, transparent 35%),
+        linear-gradient(135deg, #fff8fb, #ffedf5);
+
+      overflow-x: hidden;
+    }
+
+    /* الكارت الرئيسي */
+
+    .card {
+      position: relative;
+      z-index: 2;
+
+      width: min(100%, 540px);
+      padding: 40px 25px;
+
+      background: rgba(255,255,255,.95);
+
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 32px;
+
+      box-shadow:
+        0 25px 80px rgba(190,55,115,.12);
+
+      text-align: center;
+
+      animation: cardEnter .8s ease both;
+    }
+
+    /* الجملة الإنجليزية بالأعلى */
+
+    .top-label {
+      direction: ltr;
+      font-family: Arial, sans-serif;
+
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+
+      color: #df72a1;
+
+      margin-bottom: 30px;
+    }
+
+    /* العنوان */
+
+    h1 {
+      margin: 0 auto 20px;
+
+      color: #bd286d;
+
+      font-size: clamp(27px, 5vw, 36px);
+      font-weight: 900;
+      line-height: 1.7;
+    }
+
+    /* صورة الكتكوت */
+
+    .photo-area {
+      width: 100%;
+      height: 330px;
+
+      margin: 15px auto 25px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-area img {
+      display: block;
+
+      width: 100%;
+      max-width: 340px;
+      height: 310px;
+
+      object-fit: contain;
+      object-position: center;
+
+      filter:
+        drop-shadow(0 15px 20px rgba(155,65,105,.13));
+
+      animation: photoEnter 1s ease both;
+    }
+
+    /* الرجوع للسؤال */
+
+    .back-link {
+      display: inline-block;
+
+      margin-top: 15px;
+      padding: 12px 24px;
+
+      color: #bd3977;
+      text-decoration: none;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      border: 1px solid #f5c2d9;
+      border-radius: 30px;
+
+      background: #fff7fb;
+
+      transition: .25s ease;
+    }
+
+    .back-link:hover {
+      background: #ffe7f1;
+      transform: translateY(-2px);
+    }
+
+    /* Made with love */
+
+    footer {
+      position: relative;
+      z-index: 2;
+
+      margin-top: 24px;
+
+      direction: ltr;
+      text-align: center;
+
+      color: #bd86a2;
+
+      font-family: Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .footer-heart {
+      color: #e94d91;
+    }
+
+    /* القلوب المتحركة بالخلفية */
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+
+      width: 100%;
+      height: 100%;
+
+      overflow: hidden;
+      pointer-events: none;
+
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      top: -40px;
+
+      color: #f28bb8;
+      opacity: 0;
+
+      font-family: Arial, sans-serif;
+      line-height: 1;
+
+      animation: fallingHeart linear forwards;
+    }
+
+    @keyframes fallingHeart {
+      0% {
+        transform: translate3d(0,-30px,0) rotate(0deg);
+        opacity: 0;
+      }
+
+      12% {
+        opacity: .55;
+      }
+
+      85% {
+        opacity: .45;
+      }
+
+      100% {
+        transform: translate3d(35px,110vh,0) rotate(300deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes photoEnter {
+      from {
+        opacity: 0;
+        transform: scale(.88);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* الموبايل */
+
+    @media (max-width: 480px) {
+      body {
+        padding: 20px 12px;
+      }
+
+      .card {
+        padding: 30px 18px;
+        border-radius: 25px;
+      }
+
+      .photo-area {
+        height: 270px;
+      }
+
+      .photo-area img {
+        height: 260px;
+      }
+
+      .top-label {
+        font-size: 10px;
+      }
+    }
+  </style>
 </head>
 
-<body class="page-two">
+<body>
 
+  <!-- القلوب المتحركة -->
   <div class="floating-hearts" aria-hidden="true"></div>
 
-  <main class="card celebration">
+  <main class="card">
 
-    <div class="tiny-label">YOU MADE MY DAY ✨</div>
+    <div class="top-label">
+      I LOVE UR EYES BTW
+    </div>
 
-    <div class="celebration-icon">💖</div>
+    <h1>
+      اموت انا انتي بقي
+    </h1>
 
-    <h1>اموت انا ابعتيه بقي 😋</h1>
-
-    <p class="intro">
-      كنت عارف إنك هتوافقي يا مريم! 🥹
-    </p>
-
-    <!-- الصورة الثانية -->
-    <div class="photo-frame second-photo">
-
+    <!-- صورة الكتكوت الأصلية -->
+    <div class="photo-area">
       <img
-        id="secondPhoto"
         src="image2.png"
-        alt="المفاجأة الثانية"
-        onerror="this.hidden=true;document.getElementById('secondFallback').hidden=false;"
+        alt="هدية الورد"
       >
-
-      <div id="secondFallback" class="photo-fallback" hidden>
-        <span>🎁</span>
-        <b>المفاجأة التانية هتظهر هنا</b>
-      </div>
-
     </div>
 
-    <p class="final-note">❤️❤️❤️</p>
-
-    <div class="music-control">
-
-      <button id="musicButton" class="music-button" type="button">
-        ♫ شغّلي الموسيقى
-      </button>
-
-      <span>One more little soundtrack</span>
-
-    </div>
-
-    <a class="back-link" href="index.html">
-      ارجعي للسؤال تاني ↩
+    <!-- الرجوع للسؤال الأول -->
+    <a href="index.html" class="back-link">
+      ارجعي للسؤال تاني
     </a>
 
   </main>
 
-  <footer>Made with a little bit of love 💗</footer>
+  <footer>
+    Made with love <span class="footer-heart">💗</span>
+  </footer>
 
-  <!-- وظائف الأزرار والحركات -->
-  <script src="script.js"></script>
+  <!-- الموسيقى -->
+  <audio
+    id="backgroundMusic"
+    src="music.mp3"
+    preload="auto"
+    autoplay
+    loop
+  ></audio>
+
+  <script>
+    // القلوب المتحركة
+
+    const heartContainer =
+      document.querySelector(".floating-hearts");
+
+    function createHeart() {
+      const heart = document.createElement("span");
+
+      heart.className = "floating-heart";
+      heart.textContent = "♥";
+
+      const size = Math.random() * 13 + 10;
+      const duration = Math.random() * 5 + 6;
+
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = size + "px";
+      heart.style.animationDuration = duration + "s";
+
+      heartContainer.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
+    }
+
+    for (let i = 0; i < 12; i++) {
+      setTimeout(createHeart, i * 350);
+    }
+
+    setInterval(createHeart, 650);
+
+
+    // الموسيقى الحقيقية
+
+    const music =
+      document.getElementById("backgroundMusic");
+
+    music.volume = 0.35;
+
+    let musicStarted = false;
+
+    async function startMusic() {
+      if (musicStarted) return;
+
+      try {
+        await music.play();
+        musicStarted = true;
+      } catch (error) {
+        console.log("Waiting for first interaction.");
+      }
+    }
+
+    // محاولة التشغيل عند فتح الصفحة
+    startMusic();
+
+    // التشغيل عند أول لمسة لو المتصفح منع التشغيل التلقائي
+    document.addEventListener(
+      "pointerdown",
+      startMusic
+    );
+
+    document.addEventListener(
+      "keydown",
+      startMusic
+    );
+  </script>
 
 </body>
 </html>
