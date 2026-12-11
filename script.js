@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  // العبارات الخمسة، وتبدأ من جديد بعد العبارة الخامسة
+  // العبارات الخمسة
   const phrases = [
     "يلا بقي ي مريومههه",
     "قمه القساوه منك حقيقي",
@@ -19,140 +19,99 @@
   let noCount = 0;
   let yesScale = 1;
 
-  // تكبير YES بلا حد أقصى
-  if (noButton && yesButton && yesStage) {
+  // زر NO وتكبير YES بلا حد أقصى
+  if (noButton && yesButton && yesStage && reaction) {
 
     noButton.addEventListener("click", () => {
 
-      // تغيير العبارة مع كل ضغطة NO
-      reaction.textContent = phrases[noCount % phrases.length];
+      reaction.textContent =
+        phrases[noCount % phrases.length];
 
       noCount++;
 
-      // زيادة الحجم في كل مرة بدون حد أقصى
+      // زيادة الحجم بنسبة 18% كل مرة
       yesScale *= 1.18;
 
-      yesButton.style.transform = `scale(${yesScale})`;
+      yesButton.style.transform =
+        `scale(${yesScale})`;
 
-      // حجز مساحة إضافية حتى يظل الزر بعيداً عن NO
-      // ويتمدد إلى أسفل بدلاً من الاقتراب منه
-      const baseHeight = yesButton.offsetHeight;
+      // زيادة المساحة أسفل NO لمنع التداخل
+      const newHeight =
+        yesButton.offsetHeight * (yesScale - 1) + 85;
 
       yesStage.style.height =
-        `${Math.max(78, baseHeight * yesScale + 20)}px`;
-
-      // تحسين ظل الزر مع زيادة حجمه
-      yesButton.style.boxShadow =
-        `0 12px 30px rgba(15, 160, 100, 0.25)`;
-
+        `${Math.max(85, newHeight)}px`;
     });
 
-    // الانتقال للصفحة الثانية عند YES
     yesButton.addEventListener("click", () => {
-
       window.location.href = "second-page.html";
-
     });
   }
 
-  // موسيقى أصلية بسيطة يتم توليدها بالكود
-  // محاولة التشغيل عند فتح الصفحة
-  // واستكمال التشغيل عند أول تفاعل بسبب قيود المتصفح
+  // القلوب المتحركة
+  const heartContainer =
+    document.querySelector(".floating-hearts");
 
-  let audioContext = null;
-  let musicTimer = null;
-  let noteIndex = 0;
-  let musicStarted = false;
+  if (heartContainer) {
 
-  const melody = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 698.46, 880, 698.46
-  ];
+    function createFallingHeart() {
 
-  function playNote(frequency, startTime) {
+      const heart = document.createElement("span");
 
-    if (!audioContext) return;
+      heart.className = "floating-heart";
+      heart.textContent = "♥";
 
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
+      const size = Math.random() * 13 + 10;
+      const duration = Math.random() * 5 + 6;
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = size + "px";
+      heart.style.animationDuration = duration + "s";
 
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.exponentialRampToValueAtTime(
-      0.035,
-      startTime + 0.04
-    );
+      heartContainer.appendChild(heart);
 
-    gain.gain.exponentialRampToValueAtTime(
-      0.0001,
-      startTime + 0.55
-    );
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-
-    oscillator.start(startTime);
-    oscillator.stop(startTime + 0.58);
-  }
-
-  async function startMusic() {
-
-    const AudioContextClass =
-      window.AudioContext || window.webkitAudioContext;
-
-    if (!AudioContextClass) return;
-
-    if (!audioContext) {
-      audioContext = new AudioContextClass();
+      window.setTimeout(() => {
+        heart.remove();
+      }, duration * 1000);
     }
 
-    try {
-      await audioContext.resume();
+    // قلوب موجودة من أول فتح الصفحة
+    for (let i = 0; i < 12; i++) {
+      window.setTimeout(createFallingHeart, i * 350);
+    }
+
+    // استمرار نزول القلوب
+    window.setInterval(createFallingHeart, 650);
+  }
+
+  // الموسيقى الحقيقية
+  const music = document.getElementById("backgroundMusic");
+
+  if (music) {
+
+    music.volume = 0.35;
+
+    let musicStarted = false;
+
+    async function startMusic() {
 
       if (musicStarted) return;
 
-      musicStarted = true;
-
-      function nextNote() {
-
-        if (!audioContext || audioContext.state !== "running") {
-          return;
-        }
-
-        playNote(
-          melody[noteIndex % melody.length],
-          audioContext.currentTime
-        );
-
-        noteIndex++;
+      try {
+        await music.play();
+        musicStarted = true;
+      } catch (error) {
+        console.log("Waiting for user interaction to play music.");
       }
-
-      nextNote();
-
-      musicTimer = window.setInterval(nextNote, 520);
-
-    } catch (error) {
-      console.log("Music will start after user interaction.");
     }
+
+    // محاولة التشغيل عند فتح الموقع
+    startMusic();
+
+    // التشغيل عند أول لمسة إذا منع المتصفح التشغيل التلقائي
+    document.addEventListener("pointerdown", startMusic);
+
+    document.addEventListener("keydown", startMusic);
   }
-
-  // محاولة تشغيل الموسيقى تلقائياً
-  startMusic();
-
-  // لو المتصفح منع التشغيل التلقائي،
-  // تبدأ الموسيقى عند أول لمسة أو ضغطة من المستخدم
-  document.addEventListener(
-    "pointerdown",
-    startMusic,
-    { once: true }
-  );
-
-  document.addEventListener(
-    "keydown",
-    startMusic,
-    { once: true }
-  );
 
 })();
