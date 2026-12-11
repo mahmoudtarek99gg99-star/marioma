@@ -1,32 +1,273 @@
-*{box-sizing:border-box}
-:root{--pink:#d63384;--deep:#b42368;--soft:#fff0f6;--text:#593247}
-body{margin:0;min-height:100vh;padding:28px 16px 18px;font-family:"Cairo",sans-serif;color:var(--text);background:radial-gradient(circle at 15% 15%,#ffe0ee 0,transparent 30%),radial-gradient(circle at 85% 80%,#fce1f1 0,transparent 32%),linear-gradient(135deg,#fff8fb,#ffedf5);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow-x:hidden}
-.card{position:relative;z-index:1;width:min(100%,540px);padding:clamp(22px,5vw,42px);border:1px solid #ffffffd9;border-radius:30px;background:#ffffffdc;box-shadow:0 22px 70px #b94d7a20;text-align:center;backdrop-filter:blur(12px);animation:rise .75s ease both}
-.tiny-label{font-family:Arial,sans-serif;letter-spacing:3px;font-size:10px;font-weight:800;color:#d56a9c;margin-bottom:12px;direction:ltr}
-h1{font-size:clamp(25px,5vw,36px);line-height:1.55;color:var(--deep);margin:0 0 8px;font-weight:900}
-.intro{margin:0 0 20px;color:#93657c;font-size:15px}
-.photo-frame{width:min(100%,270px);min-height:180px;margin:0 auto 20px;display:grid;place-items:center;position:relative}
-.photo-frame img{display:block;max-width:100%;max-height:300px;object-fit:contain;filter:drop-shadow(0 12px 18px #b4236820)}
-.photo-fallback{width:100%;min-height:190px;border:2px dashed #efb5d0;border-radius:22px;background:#fff7fb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#a34c77;padding:18px}
-.photo-fallback span{font-size:38px}.photo-fallback small{font-size:11px;color:#ad8298}
-h2{font-size:24px;margin:8px 0 0;color:#6d3652}
-.reaction{min-height:34px;margin:6px 0 20px;color:#b34a7c;font-weight:700;font-size:15px}
-.actions{display:flex;align-items:center;justify-content:center;gap:14px;min-height:68px;flex-wrap:wrap}
-.btn{border:0;border-radius:16px;padding:13px 28px;font:800 17px "Cairo",sans-serif;cursor:pointer;box-shadow:0 8px 18px #9f37601c;transition:transform .25s ease,box-shadow .25s ease,filter .2s;white-space:nowrap}
-.btn:active{filter:brightness(.96)}
-.yes{background:linear-gradient(135deg,#20b879,#13965f);color:white;transform-origin:center;z-index:2}
-.no{background:linear-gradient(135deg,#f47a9c,#e84c79);color:white}
-.music-control{margin:23px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;color:#a47a90;font-size:11px}
-.music-button{border:1px solid #f0c1d6;background:#fff5fa;color:#b42368;border-radius:999px;padding:9px 16px;font:700 12px "Cairo",sans-serif;cursor:pointer}
-.music-button:hover{background:#ffe7f1}
-footer{position:relative;z-index:1;color:#bd86a2;font-size:11px;margin-top:16px}
-.floating-hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.heart{position:absolute;bottom:-35px;opacity:0;animation:floatUp linear forwards;color:#ed8db5;text-shadow:0 4px 12px #e66e9b35}
-.celebration-icon{font-size:52px;margin:5px 0;animation:pulse 1.5s ease-in-out infinite}
-.second-photo{width:min(100%,320px);margin-top:18px}
-.final-note{font-size:25px;margin:12px 0 0}
-.back-link{display:inline-block;margin-top:20px;color:#bd4d80;text-decoration:none;font-size:12px}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
-@keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0}12%{opacity:.8}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
-@media(max-width:420px){body{padding:16px 12px}.card{border-radius:24px}.btn{padding:12px 23px}.photo-frame{min-height:150px}}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --pink: #e84d91;
+  --deep-pink: #bd286d;
+  --soft-pink: #fff0f6;
+  --text: #63364c;
+}
+
+html {
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 35px 16px 20px;
+
+  font-family: "Cairo", sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(circle at 15% 15%, #ffe0ee 0, transparent 32%),
+    radial-gradient(circle at 85% 80%, #f8ddec 0, transparent 35%),
+    linear-gradient(135deg, #fff8fb, #ffedf5);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow-x: hidden;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+
+  width: min(100%, 540px);
+
+  padding: clamp(25px, 5vw, 45px);
+
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 32px;
+
+  background: rgba(255,255,255,.91);
+
+  box-shadow:
+    0 25px 80px rgba(190, 55, 115, .12);
+
+  text-align: center;
+
+  animation: cardEnter .8s ease both;
+}
+
+.tiny-label {
+  direction: ltr;
+
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 3px;
+
+  color: #df72a1;
+
+  margin-bottom: 17px;
+}
+
+h1 {
+  margin: 0 auto 12px;
+
+  max-width: 440px;
+
+  font-size: clamp(25px, 5vw, 36px);
+  line-height: 1.65;
+  font-weight: 900;
+
+  color: var(--deep-pink);
+}
+
+h2 {
+  margin: 8px 0 22px;
+
+  font-size: 25px;
+  font-weight: 800;
+
+  color: #743b59;
+}
+
+.photo-frame {
+  width: 100%;
+
+  min-height: 220px;
+
+  margin: 8px auto 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.photo-frame img {
+  display: block;
+
+  width: min(100%, 350px);
+  height: 300px;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter: drop-shadow(0 15px 20px rgba(155, 65, 105, .15));
+
+  animation: photoEnter 1s ease both;
+}
+
+.reaction {
+  min-height: 42px;
+
+  margin: 12px auto 18px;
+
+  color: #bd3977;
+
+  font-size: clamp(16px, 3vw, 19px);
+  font-weight: 800;
+
+  transition: opacity .2s ease;
+}
+
+.actions {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 35px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 17px;
+
+  min-width: 145px;
+  min-height: 58px;
+
+  padding: 13px 30px;
+
+  font-family: "Cairo", sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+
+  cursor: pointer;
+  white-space: nowrap;
+
+  box-shadow: 0 10px 25px rgba(120, 45, 80, .13);
+
+  transition:
+    background .25s ease,
+    box-shadow .25s ease,
+    filter .2s ease;
+}
+
+.btn:active {
+  filter: brightness(.95);
+}
+
+.no {
+  position: relative;
+  z-index: 3;
+
+  color: white;
+
+  background: linear-gradient(135deg, #f47ca3, #e64b7c);
+}
+
+.yes-stage {
+  width: 100%;
+
+  height: 78px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  position: relative;
+
+  transition: height .25s ease;
+}
+
+.yes {
+  position: relative;
+  z-index: 2;
+
+  color: white;
+
+  background: linear-gradient(135deg, #20bd80, #07965d);
+
+  transform-origin: top center;
+
+  box-shadow: 0 12px 28px rgba(15, 160, 100, .2);
+
+  will-change: transform;
+}
+
+footer {
+  position: relative;
+  z-index: 1;
+
+  margin-top: 22px;
+
+  color: #bd86a2;
+
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+
+  direction: ltr;
+}
+
+.footer-heart {
+  color: #e94d91;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes photoEnter {
+  from {
+    opacity: 0;
+    transform: scale(.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .card {
+    padding: 25px 18px;
+    border-radius: 25px;
+  }
+
+  .photo-frame {
+    min-height: 190px;
+  }
+
+  .photo-frame img {
+    height: 240px;
+  }
+
+  .actions {
+    gap: 32px;
+  }
+}
