@@ -38,7 +38,6 @@
     }
 
     /* الكارت الرئيسي */
-
     .card {
       position: relative;
       z-index: 2;
@@ -47,7 +46,6 @@
       padding: 40px 25px;
 
       background: rgba(255,255,255,.95);
-
       border: 1px solid rgba(255,255,255,.9);
       border-radius: 32px;
 
@@ -58,8 +56,7 @@
       animation: cardEnter .8s ease both;
     }
 
-    /* الجملة الإنجليزية بالأعلى */
-
+    /* الجملة الإنجليزية */
     .top-label {
       direction: ltr;
       font-family: Arial, sans-serif;
@@ -69,14 +66,12 @@
       letter-spacing: 3px;
 
       color: #df72a1;
-
       margin-bottom: 30px;
     }
 
-    /* العنوان */
-
+    /* العنوان الرئيسي */
     h1 {
-      margin: 0 auto 20px;
+      margin: 0 auto 8px;
 
       color: #bd286d;
 
@@ -85,8 +80,20 @@
       line-height: 1.7;
     }
 
-    /* صورة الكتكوت */
+    /* الجملة الجديدة */
+    .subtitle {
+      margin: 0 auto 20px;
 
+      color: #bd3977;
+
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.8;
+
+      text-align: center;
+    }
+
+    /* صورة الكتكوت */
     .photo-area {
       width: 100%;
       height: 330px;
@@ -113,8 +120,7 @@
       animation: photoEnter 1s ease both;
     }
 
-    /* الرجوع للسؤال */
-
+    /* زر الرجوع */
     .back-link {
       display: inline-block;
 
@@ -140,8 +146,7 @@
       transform: translateY(-2px);
     }
 
-    /* Made with love */
-
+    /* نهاية الصفحة */
     footer {
       position: relative;
       z-index: 2;
@@ -162,8 +167,7 @@
       color: #e94d91;
     }
 
-    /* القلوب المتحركة بالخلفية */
-
+    /* القلوب المتحركة */
     .floating-hearts {
       position: fixed;
       inset: 0;
@@ -235,7 +239,6 @@
     }
 
     /* الموبايل */
-
     @media (max-width: 480px) {
       body {
         padding: 20px 12px;
@@ -257,13 +260,17 @@
       .top-label {
         font-size: 10px;
       }
+
+      .subtitle {
+        font-size: 17px;
+      }
     }
   </style>
 </head>
 
 <body>
 
-  <!-- القلوب المتحركة -->
+  <!-- القلوب المتحركة في الخلفية -->
   <div class="floating-hearts" aria-hidden="true"></div>
 
   <main class="card">
@@ -276,7 +283,11 @@
       اموت أنا ابعتي بقى
     </h1>
 
-    <!-- صورة الكتكوت الأصلية -->
+    <p class="subtitle">
+      هاتي رقمك يا قمورة
+    </p>
+
+    <!-- صورة الكتكوت -->
     <div class="photo-area">
       <img
         src="image2.png"
@@ -284,7 +295,6 @@
       >
     </div>
 
-    <!-- الرجوع للسؤال الأول -->
     <a href="index.html" class="back-link">
       ارجعي للسؤال تاني
     </a>
@@ -336,7 +346,8 @@
 
     setInterval(createHeart, 650);
 
-    // الموسيقى
+
+    // الموسيقى الحقيقية
 
     const music =
       document.getElementById("backgroundMusic");
@@ -356,17 +367,12 @@
       }
     }
 
+    // محاولة التشغيل تلقائياً
     startMusic();
 
-    document.addEventListener(
-      "pointerdown",
-      startMusic
-    );
-
-    document.addEventListener(
-      "keydown",
-      startMusic
-    );
+    // التشغيل عند أول لمسة لو المتصفح منع التشغيل التلقائي
+    document.addEventListener("pointerdown", startMusic);
+    document.addEventListener("keydown", startMusic);
   </script>
 
 </body>
